@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 普通依赖 JAR 与 app 同时参与 package，不能继承 app 的部署类型。 -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>example.parallel</groupId>
+        <artifactId>parallel-module-types</artifactId>
+        <version>1</version>
+    </parent>
+    <artifactId>lib</artifactId>
+</project>

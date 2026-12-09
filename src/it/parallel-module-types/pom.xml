@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 两个无依赖关系的同级模块共享插件绑定，Maven 可在不同线程交错执行它们的生命周期。 -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>example.parallel</groupId>
+    <artifactId>parallel-module-types</artifactId>
+    <version>1</version>
+    <packaging>pom</packaging>
+    <modules>
+        <module>app</module>
+        <module>lib</module>
+    </modules>
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jar.repackage.skip>false</jar.repackage.skip>
+    </properties>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>dev.dong4j</groupId>
+                <artifactId>arco-assist-maven-plugin</artifactId>
+                <version>${zeka.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>skip-plugin</goal>
+                            <goal>mainclass-property</goal>
+                            <goal>generate-assembly-config</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>dev.dong4j</groupId>
+                <artifactId>arco-boot-maven-plugin</artifactId>
+                <version>${zeka.version}</version>
+                <executions>
+                    <execution>
+                        <goals><goal>jar-repackage</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -104,9 +104,9 @@ public class LauncherJarRepackageMojo extends ZekaMavenPluginAbstractMojo {
     @SneakyThrows
     public void execute() {
 
-        ModuleType moduleType = PluginUtils.moduleType();
+        ModuleType moduleType = PluginUtils.moduleType(this.project);
 
-        if (this.skip || !moduleType.equals(ModuleType.DELOPY)) {
+        if (this.skip || moduleType != ModuleType.DELOPY) {
             this.getLog().info("arco-boot-maven-plugin is skipped");
             return;
         }

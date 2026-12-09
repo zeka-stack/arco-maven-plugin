@@ -148,7 +148,7 @@ public class SkipPluginMojo extends ZekaMavenPluginAbstractMojo implements JavaF
             moduleType = ModuleType.DEPEND;
         }
 
-        PluginUtils.moduleType(moduleType);
+        PluginUtils.moduleType(this.project, moduleType);
         return moduleType;
     }
 

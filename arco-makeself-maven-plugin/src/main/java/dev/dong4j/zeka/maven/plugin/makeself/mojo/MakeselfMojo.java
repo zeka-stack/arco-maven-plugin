@@ -289,11 +289,11 @@ public class MakeselfMojo extends ZekaMavenPluginAbstractMojo {
     @Override
     @SneakyThrows
     public void execute() {
-        ModuleType moduleType = PluginUtils.moduleType();
+        ModuleType moduleType = PluginUtils.moduleType(this.project);
 
         // -Dmakeself.skip=false 开启插件
         if (this.skip
-            || !moduleType.equals(ModuleType.DELOPY)
+            || moduleType != ModuleType.DELOPY
             || (SystemUtils.IS_OS_WINDOWS && !this.forceInvokeOnWindows)) {
             this.getLog().info("arco-makeself-maven-plugin is skipped");
             return;
