@@ -51,7 +51,7 @@ import dev.dong4j.zeka.maven.plugin.common.util.FileUtils;
  * 命令使用示例：
  * <pre>
  * # 首次安装插件
- * mvn dependency:get -Dartifact=dev.dong4j:arco-assist-maven-plugin:3.0.0-SNAPSHOT
+ * mvn dependency:get -Dartifact=dev.dong4j:arco-assist-maven-plugin:2027.2.28
  *
  * # 1. 删除所有zeka.stack依赖
  * mvn arco-assist:clear -Dname=all -Dversion=all

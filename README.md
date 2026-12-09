@@ -218,7 +218,7 @@ mvn clean package -Dmakeself.skip=false
 <parent>
     <groupId>dev.dong4j</groupId>
     <artifactId>zeka-stack-parent</artifactId>
-    <version>3.0.0-SNAPSHOT</version>
+    <version>2027.2.28</version>
 </parent>
 ```
 
